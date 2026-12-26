@@ -66,3 +66,7 @@ Each round went the same way. I described what I wanted, Claude Code wrote a pla
 ## How this page stays current
 
 This repo is generated. A private command, `finance.py showcase`, reads only the pipeline's structure: its module layout, commands, dependencies, test counts and git history. It never reads my figures. It runs every output through a privacy gate and rewrites only the marked blocks on this page. Then I redraw the diagram and review the diff before anything is pushed.
+
+## License
+
+The text and diagrams in this repo are licensed under [CC BY 4.0](LICENSE).
