@@ -2,3 +2,10 @@
 *.swp
 .env
 .env.*
+
+# Private working notes shared by the Claude chat and Claude Code sessions.
+# Never published.
+AGENTS.md
+CLAUDE.md
+.agents/
+.claude/
