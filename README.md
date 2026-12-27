@@ -5,7 +5,7 @@ A design overview of finance-toolbox, the personal finance pipeline I built by d
 ![Finance data flow diagram](docs/diagram.png)
 
 <!-- showcase:stats:start -->
-9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 482 tests in 33 modules · 36 of 66 commits co-authored with Claude · Refreshed 2026-12-26
+9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 482 tests in 33 modules · 37 of 67 commits co-authored with Claude · Refreshed 2026-12-26
 <!-- showcase:stats:end -->
 
 ## The problem
@@ -37,9 +37,9 @@ The outputs are a planner-ready financial snapshot (net worth, spending against 
 ## Design choices
 
 - **Local-first.** Source documents, caches and mappings never leave my machine.
-- **One category map is the authority.** Every category from every source maps explicitly before a report runs. An unmapped one fails loudly instead of being guessed.
+- **One category map is the authority.** Every category from every source maps explicitly. The snapshot and reconciliation refuse to run with an unmapped category. The spending history explorer flags unmapped ones rather than guessing.
 - **Refresh live data before any claim.** Every figure carries its source's real as-of date. The full refresh syncs the planning app before reading it back, so a report never presents stale numbers as current.
-- **Tests pin the report contracts.** Spending windows end at the last full month, the reconciliation refuses to render if its math doesn't check, and offline renders never reach the network.
+- **Tests pin the report contracts.** Spending windows end at the last full month, and the reconciliation refuses to render if its math doesn't check. A cache is trusted only when it covers exactly the right window; otherwise the reconciliation refetches rather than reconcile the wrong period.
 - **Agents work alongside the pipeline, not inside it.** The pipeline is deterministic. The agents help me build it and ask it questions.
 
 ## How I built it

@@ -10,8 +10,8 @@
     "mcp_servers": 2,
     "tests": 482,
     "test_modules": 33,
-    "commits": 66,
-    "claude_commits": 36
+    "commits": 67,
+    "claude_commits": 37
   },
   "commands": [
     "extract: pull one source, or all of them, into the cache",

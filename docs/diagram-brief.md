@@ -144,6 +144,6 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - mcp servers: 2
 - tests: 482
 - test modules: 33
-- commits: 66
-- claude commits: 36
+- commits: 67
+- claude commits: 37
 - refreshed: 2026-12-26
