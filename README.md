@@ -70,6 +70,10 @@ I took a different path for each one. The YNAB tool started from an existing ind
 
 This repo is generated. A private command, `finance.py showcase`, reads only the pipeline's structure: its module layout, commands, dependencies, test counts and git history. It never reads my figures. It runs every output through a privacy gate and rewrites only the marked blocks on this page. Then I redraw the diagram and review the diff before anything is pushed.
 
+## Questions
+
+Ask in [Discussions](https://github.com/mikesnowbie/finance-toolbox-showcase/discussions), so the answer is there for everyone. You can also message me on LinkedIn. The link is on my [GitHub profile](https://github.com/mikesnowbie).
+
 ## License
 
 The text and diagrams in this repo are licensed under [CC BY 4.0](LICENSE).
