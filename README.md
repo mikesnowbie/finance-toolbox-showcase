@@ -5,7 +5,7 @@ A design overview of finance-toolbox, the personal finance pipeline I built by d
 ![Finance data flow diagram](docs/diagram.png)
 
 <!-- showcase:stats:start -->
-9 source types · 3 reports · 440 tests in 32 modules · 34 of 64 commits co-authored with Claude · Refreshed 2026-12-26
+9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 482 tests in 33 modules · 36 of 66 commits co-authored with Claude · Refreshed 2026-12-26
 <!-- showcase:stats:end -->
 
 ## The problem
@@ -19,16 +19,17 @@ So I built a local pipeline that answers it the same way every time.
 <!-- showcase:stages:start -->
 | Step | What it does | Technology |
 | --- | --- | --- |
-| Sources | Budget app (accounts, balances, categories, transactions), multi-year register exports, planning app (investments, assets, plan assumptions), retirement plan balances by tax treatment, brokerage holdings and fees, payroll (pay, deductions, benefit premiums, taxes), prior-year tax documents, government earnings and benefit statements, and my own account and category maps | REST over HTTPS, CSV, PDF, XML, local JSON |
-| Extract | Pulls balances, transactions, holdings, pay, deduction and tax lines from every source. It's the only layer that touches the network, the browser bridge or a document | Python, urllib, pdfplumber, csv, ElementTree |
-| Local cache | One validated cache per source, stamped with its fetch time | JSON, one file per source |
-| Category map | Normalizes every category from every source; the single authority across all reports | JSON, plus a Mapping Editor on a local `http.server` |
-| Transform | Computes net worth, trailing-12-month spending, the budget versus plan reconciliation and payroll checks, reading only the cache | Plain Python, no network |
-| Render | Pure functions from data to reports | Python to HTML, CSS and JS, headless Chromium for PDF |
-| Load | Syncs budget and retirement balances to the planning app after a reviewed diff | Python calling my ProjectionLab MCP's Node CLI |
-| Orchestration | One command for extract, run, render, sync and status | `finance.py`, Python with argparse |
-| Secrets | API keys never live in files | 1Password CLI, seeded once into the macOS Keychain |
-| Tests | Pin the report contracts | Python unittest; `node --test` for the MCP |
+| Sources | **Budget app (YNAB)**: Accounts, live balances, categories and transactions<br>**Budget register exports**: Years of transactions across several budgets<br>**Planning app (ProjectionLab)**: Investment and asset balances, plan scenarios, planned expenses, milestones and tax strategy<br>**Retirement plan statements**: Balances by tax treatment, holdings and fund mix<br>**Brokerage and education savings statements**: Holdings, values and fees<br>**Payroll**: Gross and net pay, taxes, deductions and benefit premiums<br>**Tax documents**: Prior-year return and total compensation<br>**Government benefit statements**: Earnings-based retirement benefit estimates by claiming age<br>**My own maps and records**: Account and category maps, fund classifications, insurance, estate and planning context | REST over HTTPS, CSV, JSON over a browser bridge, PDF, XML, local JSON |
+| Extract | Pulls balances, transactions, holdings, pay, deductions, taxes and benefit estimates from every source. Holds every document parser | Python, Node, urllib, pdfplumber, Poppler, Apple Vision OCR, csv, ElementTree |
+| Local cache | Keeps one cache per extract, stamped with its fetch time | JSON files |
+| Category map | Normalizes category names from the budget, plan and payroll. The single naming authority across the reports | JSON, Mapping Editor in the browser, http.server |
+| Transform | Computes net worth, trailing-12-month spending, the budget versus plan reconciliation, multi-year context, taxes and payroll checks. Works from the cache; the reconciliation can fetch live budget data if its cache doesn't match | Plain Python |
+| Render | Pure functions from data to reports | Python to HTML, CSS and JavaScript, headless Chromium for PDF |
+| Load | Compares live budget and retirement plan balances with the planning app, shows the diff, then writes the changes. A standalone sync asks first; the full refresh runs unattended | Python, my ProjectionLab MCP's Node CLI |
+| Orchestration | One command line for extract, report, sync, mapping, planner questions and status | Python with argparse |
+| Secrets | API keys never live in files. They are read once from the password manager, then from the system keychain | Python, 1Password CLI, macOS Keychain |
+| Tests | Pin the report contracts, the parsers, the sync and the privacy gate | Python unittest, node --test for the MCP |
+| Showcase | Rebuilds this page from the pipeline's structure behind a privacy gate | Python, git, gitleaks |
 <!-- showcase:stages:end -->
 
 The outputs are a planner-ready financial snapshot (net worth, spending against the plan, plan scenarios, holdings and fees, and open questions for the planner), a reconciliation of actual spending and payroll against the plan's assumptions, and an interactive explorer of years of spending down to each transaction. Supporting views cover the mapping editor, the sync diff and cache status.
@@ -59,8 +60,8 @@ Each round went the same way. I described what I wanted, Claude Code wrote a pla
 ## Tools I built along the way
 
 <!-- showcase:tools:start -->
-- **YNAB CLI and MCP server** (Go, with a local SQLite mirror and an agent skill). It handles budget queries and reconciliation in Claude sessions. [Contributed upstream](https://github.com/mvanhorn/printing-press-library/pull/1725).
-- **ProjectionLab MCP** (TypeScript on Node, the MCP SDK, a Manifest V3 browser extension, and a localhost WebSocket bridge). Claude reads and updates my plan in conversation, and the pipeline drives the same bridge headless to read and to sync.
+- **[YNAB CLI and MCP server](https://github.com/mvanhorn/printing-press-library/pull/1725)** (agent skill, Go, mcp-go, Cobra, local SQLite mirror). Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.
+- **ProjectionLab MCP** (Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod). Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances.
 <!-- showcase:tools:end -->
 
 ## How this page stays current

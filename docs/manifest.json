@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "refreshed": "2026-12-26",
+  "counts": {
+    "source_types": 9,
+    "reports": 3,
+    "synced_accounts": 11,
+    "mapped_categories": 357,
+    "knowledge_topics": 10,
+    "mcp_servers": 2,
+    "tests": 482,
+    "test_modules": 33,
+    "commits": 66,
+    "claude_commits": 36
+  },
+  "commands": [
+    "extract: pull one source, or all of them, into the cache",
+    "render: rebuild a report from the cache, offline",
+    "run: refresh the data and build one report or everything",
+    "sync: compare balances and update the planning app",
+    "questions: edit the open questions for a planner",
+    "update-mapping: open the Mapping Editor",
+    "status: show what is cached and how old it is",
+    "showcase: refresh this public overview"
+  ],
+  "sources": [
+    {
+      "label": "Budget app (YNAB)",
+      "kind": "live API",
+      "carries": "Accounts, live balances, categories and transactions",
+      "technology": [
+        "REST over HTTPS"
+      ]
+    },
+    {
+      "label": "Budget register exports",
+      "kind": "export",
+      "carries": "Years of transactions across several budgets",
+      "technology": [
+        "CSV"
+      ]
+    },
+    {
+      "label": "Planning app (ProjectionLab)",
+      "kind": "MCP",
+      "carries": "Investment and asset balances, plan scenarios, planned expenses, milestones and tax strategy",
+      "technology": [
+        "JSON over a browser bridge"
+      ]
+    },
+    {
+      "label": "Retirement plan statements",
+      "kind": "document",
+      "carries": "Balances by tax treatment, holdings and fund mix",
+      "technology": [
+        "PDF"
+      ]
+    },
+    {
+      "label": "Brokerage and education savings statements",
+      "kind": "document",
+      "carries": "Holdings, values and fees",
+      "technology": [
+        "PDF"
+      ]
+    },
+    {
+      "label": "Payroll",
+      "kind": "document",
+      "carries": "Gross and net pay, taxes, deductions and benefit premiums",
+      "technology": [
+        "PDF"
+      ]
+    },
+    {
+      "label": "Tax documents",
+      "kind": "document",
+      "carries": "Prior-year return and total compensation",
+      "technology": [
+        "PDF"
+      ]
+    },
+    {
+      "label": "Government benefit statements",
+      "kind": "document",
+      "carries": "Earnings-based retirement benefit estimates by claiming age",
+      "technology": [
+        "XML"
+      ]
+    },
+    {
+      "label": "My own maps and records",
+      "kind": "curated",
+      "carries": "Account and category maps, fund classifications, insurance, estate and planning context",
+      "technology": [
+        "local JSON"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "label": "Extract",
+      "does": "Pulls balances, transactions, holdings, pay, deductions, taxes and benefit estimates from every source. Holds every document parser",
+      "modules": 23,
+      "technology": [
+        "Python",
+        "Node",
+        "urllib",
+        "pdfplumber",
+        "Poppler",
+        "Apple Vision OCR",
+        "csv",
+        "ElementTree"
+      ]
+    },
+    {
+      "label": "Local cache",
+      "does": "Keeps one cache per extract, stamped with its fetch time",
+      "modules": 3,
+      "technology": [
+        "JSON files"
+      ]
+    },
+    {
+      "label": "Category map",
+      "does": "Normalizes category names from the budget, plan and payroll. The single naming authority across the reports",
+      "modules": 3,
+      "technology": [
+        "JSON",
+        "Mapping Editor in the browser",
+        "http.server"
+      ]
+    },
+    {
+      "label": "Transform",
+      "does": "Computes net worth, trailing-12-month spending, the budget versus plan reconciliation, multi-year context, taxes and payroll checks. Works from the cache; the reconciliation can fetch live budget data if its cache doesn't match",
+      "modules": 6,
+      "technology": [
+        "Plain Python"
+      ]
+    },
+    {
+      "label": "Render",
+      "does": "Pure functions from data to reports",
+      "modules": 4,
+      "technology": [
+        "Python to HTML, CSS and JavaScript",
+        "headless Chromium for PDF"
+      ]
+    },
+    {
+      "label": "Load",
+      "does": "Compares live budget and retirement plan balances with the planning app, shows the diff, then writes the changes. A standalone sync asks first; the full refresh runs unattended",
+      "modules": 1,
+      "technology": [
+        "Python",
+        "my ProjectionLab MCP's Node CLI"
+      ]
+    },
+    {
+      "label": "Orchestration",
+      "does": "One command line for extract, report, sync, mapping, planner questions and status",
+      "modules": 9,
+      "technology": [
+        "Python with argparse"
+      ]
+    },
+    {
+      "label": "Secrets",
+      "does": "API keys never live in files. They are read once from the password manager, then from the system keychain",
+      "modules": 1,
+      "technology": [
+        "Python",
+        "1Password CLI",
+        "macOS Keychain"
+      ]
+    },
+    {
+      "label": "Tests",
+      "does": "Pin the report contracts, the parsers, the sync and the privacy gate",
+      "modules": 0,
+      "technology": [
+        "Python unittest",
+        "node --test for the MCP"
+      ]
+    },
+    {
+      "label": "Showcase",
+      "does": "Rebuilds this page from the pipeline's structure behind a privacy gate",
+      "modules": 5,
+      "technology": [
+        "Python",
+        "git",
+        "gitleaks"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "label": "Financial snapshot",
+      "kind": "report",
+      "does": "Net worth, spending against the plan, plan scenarios, taxes, holdings and fees, small-business cash flow, insurance and estate context, and open questions for a planner",
+      "technology": [
+        "HTML",
+        "PDF"
+      ]
+    },
+    {
+      "label": "Expense crosswalk",
+      "kind": "report",
+      "does": "Reconciles a year of actual spending and payroll with the plan's assumptions, category by category",
+      "technology": [
+        "HTML",
+        "PDF",
+        "JSON"
+      ]
+    },
+    {
+      "label": "Spending history explorer",
+      "kind": "report",
+      "does": "Years of spending, filterable down to each transaction",
+      "technology": [
+        "interactive HTML"
+      ]
+    },
+    {
+      "label": "Sync diff",
+      "kind": "view",
+      "does": "Current and target balance for every synced account, before anything is written",
+      "technology": [
+        "terminal"
+      ]
+    },
+    {
+      "label": "Mapping Editor",
+      "kind": "view",
+      "does": "Reviews and publishes the category map",
+      "technology": [
+        "local web page"
+      ]
+    },
+    {
+      "label": "Cache status",
+      "kind": "view",
+      "does": "Shows what is cached and how old it is",
+      "technology": [
+        "terminal"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "label": "YNAB CLI and MCP server",
+      "does": "Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.",
+      "link": "https://github.com/mvanhorn/printing-press-library/pull/1725",
+      "technology": [
+        "agent skill",
+        "Go",
+        "mcp-go",
+        "Cobra",
+        "local SQLite mirror"
+      ]
+    },
+    {
+      "label": "ProjectionLab MCP",
+      "does": "Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances.",
+      "link": null,
+      "technology": [
+        "Node",
+        "Manifest V3 browser extension",
+        "TypeScript",
+        "MCP SDK",
+        "WebSocket bridge",
+        "Zod"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "label": "Claude",
+      "does": "Answers questions about the budget and plan in conversation",
+      "technology": [
+        "MCP"
+      ]
+    },
+    {
+      "label": "Claude Code",
+      "does": "Builds and tests the pipeline under my direction",
+      "technology": [
+        "knowledge base read at the start of each session"
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "from": "Budget app (YNAB)",
+      "to": "Extract",
+      "label": "balances, categories and transactions"
+    },
+    {
+      "from": "Budget register exports",
+      "to": "Extract",
+      "label": "multi-year transactions"
+    },
+    {
+      "from": "Planning app (ProjectionLab)",
+      "to": "ProjectionLab MCP",
+      "label": "plan and account data"
+    },
+    {
+      "from": "ProjectionLab MCP",
+      "to": "Extract",
+      "label": "plan reads"
+    },
+    {
+      "from": "Retirement plan statements",
+      "to": "Extract",
+      "label": "balances and holdings"
+    },
+    {
+      "from": "Brokerage and education savings statements",
+      "to": "Extract",
+      "label": "holdings and fees"
+    },
+    {
+      "from": "Payroll",
+      "to": "Extract",
+      "label": "pay, taxes and deductions"
+    },
+    {
+      "from": "Tax documents",
+      "to": "Extract",
+      "label": "return and compensation"
+    },
+    {
+      "from": "Government benefit statements",
+      "to": "Extract",
+      "label": "benefit estimates"
+    },
+    {
+      "from": "Secrets",
+      "to": "Extract",
+      "label": "API keys"
+    },
+    {
+      "from": "Extract",
+      "to": "Local cache",
+      "label": "validated data with its fetch time"
+    },
+    {
+      "from": "My own maps and records",
+      "to": "Category map",
+      "label": "category mappings"
+    },
+    {
+      "from": "My own maps and records",
+      "to": "Transform",
+      "label": "fund classifications and planning context"
+    },
+    {
+      "from": "My own maps and records",
+      "to": "Load",
+      "label": "account mappings"
+    },
+    {
+      "from": "Local cache",
+      "to": "Category map",
+      "label": "categories to map"
+    },
+    {
+      "from": "Local cache",
+      "to": "Transform",
+      "label": "cached data"
+    },
+    {
+      "from": "Category map",
+      "to": "Transform",
+      "label": "normalized categories"
+    },
+    {
+      "from": "Category map",
+      "to": "Mapping Editor",
+      "label": "category map to review"
+    },
+    {
+      "from": "Transform",
+      "to": "Render",
+      "label": "computed figures"
+    },
+    {
+      "from": "Render",
+      "to": "Financial snapshot",
+      "label": "report"
+    },
+    {
+      "from": "Render",
+      "to": "Expense crosswalk",
+      "label": "report"
+    },
+    {
+      "from": "Render",
+      "to": "Spending history explorer",
+      "label": "report"
+    },
+    {
+      "from": "Budget app (YNAB)",
+      "to": "Load",
+      "label": "live balances"
+    },
+    {
+      "from": "Retirement plan statements",
+      "to": "Load",
+      "label": "balances by tax treatment"
+    },
+    {
+      "from": "Load",
+      "to": "Sync diff",
+      "label": "balance changes"
+    },
+    {
+      "from": "Load",
+      "to": "ProjectionLab MCP",
+      "label": "sync writes"
+    },
+    {
+      "from": "ProjectionLab MCP",
+      "to": "Planning app (ProjectionLab)",
+      "label": "updated balances"
+    },
+    {
+      "from": "Local cache",
+      "to": "Cache status",
+      "label": "age of each cache"
+    },
+    {
+      "from": "Budget app (YNAB)",
+      "to": "YNAB CLI and MCP server",
+      "label": "budget data"
+    },
+    {
+      "from": "Claude",
+      "to": "YNAB CLI and MCP server",
+      "label": "budget questions"
+    },
+    {
+      "from": "Claude",
+      "to": "ProjectionLab MCP",
+      "label": "plan questions and edits"
+    },
+    {
+      "from": "Claude Code",
+      "to": "Tests",
+      "label": "builds and tests every change"
+    }
+  ],
+  "use_cases": [
+    "See net worth across every account in one place, with each source's as-of date",
+    "Compare a full year of actual spending with what the plan assumes",
+    "Check the plan's pay, tax and benefit assumptions against payroll",
+    "Trace years of spending down to a single transaction",
+    "Review holdings, fund mix and fees across accounts",
+    "Compare plan scenarios, and walk into a planner meeting with a brief and open questions",
+    "Keep the planning app's balances in step with the budget and retirement plan",
+    "Ask Claude about the budget or the plan in conversation"
+  ]
+}
