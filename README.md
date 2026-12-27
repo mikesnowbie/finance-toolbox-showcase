@@ -44,7 +44,7 @@ The outputs are a planner-ready financial snapshot (net worth, spending against 
 
 ## How I built it
 
-I wouldn't have taken this on without coding agents. Without them, it would have stayed an idea.
+I couldn't have built any of this without AI coding agents. My data skills in Excel and Power BI would have taken me part of the way, but not to a full pipeline. It worked because I could hand my ideas to AI to build, and then we improved them together.
 
 It wasn't planned up front. It grew through round after round of "That was cool. Now, can you add this?" It started as two reports that pulled live data. Each round after that added one thing:
 
@@ -57,7 +57,7 @@ It wasn't planned up front. It grew through round after round of "That was cool.
 
 Each round went the same way. I described what I wanted, Claude Code wrote a plan, I reviewed it, the agent built it with tests, and I judged the result by how it behaved. What we learned went into a knowledge base the agents read at the start of every session. That includes rules learned the hard way, like never widening a data pull when a narrow field comes back empty.
 
-## Tools I built along the way
+## Tools I designed and built with AI agents
 
 <!-- showcase:tools:start -->
 - **[YNAB CLI and MCP server](https://github.com/mvanhorn/printing-press-library/pull/1725)** (agent skill, Go, mcp-go, Cobra, local SQLite mirror). Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.
