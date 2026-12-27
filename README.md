@@ -10,7 +10,7 @@ A design overview of finance-toolbox, the personal finance pipeline I built by d
 
 ## The problem
 
-Our household finances live in too many places: a budget app, a planning app, retirement plan and brokerage statements, payroll, tax documents, and government benefit statements. Each answers a different question, and none of them talk to each other. A straight answer, like what we actually spend in a year against what our plan assumes, meant pulling numbers by hand from each system and still wondering which one was current.
+Our household finances live in too many places: a budget app, a planning app, retirement plan and brokerage statements, payroll, tax documents, and government benefit statements. Each answers a different question, and none of them talk to each other. A straight answer, like what we actually spend in a year against what our plan assumes, meant pulling numbers by hand from each system and stitching them together.
 
 So I built a local pipeline that answers it the same way every time.
 
