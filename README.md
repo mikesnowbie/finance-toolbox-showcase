@@ -57,7 +57,9 @@ It wasn't planned up front. It grew through round after round of "That was cool.
 
 Each round went the same way. I described what I wanted, Claude Code wrote a plan, I reviewed it, the agent built it with tests, and I judged the result by how it behaved. What we learned went into a knowledge base the agents read at the start of every session. That includes rules learned the hard way, like never widening a data pull when a narrow field comes back empty.
 
-## Tools I designed and built with AI agents
+## Tools I built with AI agents
+
+I took a different path for each one. The YNAB tool started from an existing industry tool, Printing Press. The ProjectionLab one I built from scratch with Claude.
 
 <!-- showcase:tools:start -->
 - **[YNAB CLI and MCP server](https://github.com/mvanhorn/printing-press-library/pull/1725)** (agent skill, Go, mcp-go, Cobra, local SQLite mirror). My own CLI and server, designed by me and built with AI agents. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.
