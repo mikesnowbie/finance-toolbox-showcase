@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "refreshed": "2026-12-26",
+  "refreshed": "2026-12-27",
   "counts": {
     "source_types": 9,
     "reports": 3,
@@ -10,8 +10,8 @@
     "mcp_servers": 2,
     "tests": 482,
     "test_modules": 33,
-    "commits": 67,
-    "claude_commits": 37
+    "commits": 68,
+    "claude_commits": 38
   },
   "commands": [
     "extract: pull one source, or all of them, into the cache",
@@ -251,7 +251,7 @@
   "tools": [
     {
       "label": "YNAB CLI and MCP server",
-      "does": "Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.",
+      "does": "My own CLI and server, designed by me and built with AI agents. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.",
       "link": "https://github.com/mvanhorn/printing-press-library/pull/1725",
       "technology": [
         "agent skill",
@@ -263,7 +263,7 @@
     },
     {
       "label": "ProjectionLab MCP",
-      "does": "Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances.",
+      "does": "My own server, designed by me and built with AI agents. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances.",
       "link": null,
       "technology": [
         "Node",
@@ -285,7 +285,7 @@
     },
     {
       "label": "Claude Code",
-      "does": "Builds and tests the pipeline under my direction",
+      "does": "Builds and tests the pipeline under my direction. I couldn't have built any of this without AI coding agents. My Excel and Power BI skills would have taken me part of the way, not to a full pipeline. I handed my ideas to the agents to build, and then we improved them together.",
       "technology": [
         "knowledge base read at the start of each session"
       ]

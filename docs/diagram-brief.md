@@ -63,18 +63,18 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - **Cache status**: Shows what is cached and how old it is
   - Technology: terminal
 
-## Tools I built (MCP and CLI)
+## Tools I designed and built with AI agents (MCP and CLI)
 
-- **YNAB CLI and MCP server**: Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.
+- **YNAB CLI and MCP server**: My own CLI and server, designed by me and built with AI agents. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.
   - Technology: agent skill, Go, mcp-go, Cobra, local SQLite mirror
-- **ProjectionLab MCP**: Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances.
+- **ProjectionLab MCP**: My own server, designed by me and built with AI agents. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances.
   - Technology: Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod
 
 ## Agents
 
 - **Claude**: Answers questions about the budget and plan in conversation
   - Technology: MCP
-- **Claude Code**: Builds and tests the pipeline under my direction
+- **Claude Code**: Builds and tests the pipeline under my direction. I couldn't have built any of this without AI coding agents. My Excel and Power BI skills would have taken me part of the way, not to a full pipeline. I handed my ideas to the agents to build, and then we improved them together.
   - Technology: knowledge base read at the start of each session
 
 ## Flows
@@ -144,6 +144,6 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - mcp servers: 2
 - tests: 482
 - test modules: 33
-- commits: 67
-- claude commits: 37
-- refreshed: 2026-12-26
+- commits: 68
+- claude commits: 38
+- refreshed: 2026-12-27

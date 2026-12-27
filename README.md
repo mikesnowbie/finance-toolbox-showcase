@@ -5,7 +5,7 @@ A design overview of finance-toolbox, the personal finance pipeline I built by d
 ![Finance data flow diagram](docs/diagram.png)
 
 <!-- showcase:stats:start -->
-9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 482 tests in 33 modules · 37 of 67 commits co-authored with Claude · Refreshed 2026-12-26
+9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 482 tests in 33 modules · 38 of 68 commits co-authored with Claude · Refreshed 2026-12-27
 <!-- showcase:stats:end -->
 
 ## The problem
@@ -60,8 +60,8 @@ Each round went the same way. I described what I wanted, Claude Code wrote a pla
 ## Tools I designed and built with AI agents
 
 <!-- showcase:tools:start -->
-- **[YNAB CLI and MCP server](https://github.com/mvanhorn/printing-press-library/pull/1725)** (agent skill, Go, mcp-go, Cobra, local SQLite mirror). Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.
-- **ProjectionLab MCP** (Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod). Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances.
+- **[YNAB CLI and MCP server](https://github.com/mvanhorn/printing-press-library/pull/1725)** (agent skill, Go, mcp-go, Cobra, local SQLite mirror). My own CLI and server, designed by me and built with AI agents. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.
+- **ProjectionLab MCP** (Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod). My own server, designed by me and built with AI agents. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances.
 <!-- showcase:tools:end -->
 
 ## How this page stays current
