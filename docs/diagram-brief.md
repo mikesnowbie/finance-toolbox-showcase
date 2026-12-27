@@ -63,11 +63,11 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - **Cache status**: Shows what is cached and how old it is
   - Technology: terminal
 
-## Tools I designed and built with AI agents (MCP and CLI)
+## Tools I built with AI agents (MCP and CLI)
 
-- **YNAB CLI and MCP server**: My own CLI and server, designed by me and built with AI agents. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline. Contributed upstream.
-  - Technology: agent skill, Go, mcp-go, Cobra, local SQLite mirror
-- **ProjectionLab MCP**: My own server, designed by me and built with AI agents. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances.
+- **YNAB CLI and MCP server**: Built with Printing Press, an open-source project that generates CLIs and MCP servers for AI agents. I used it to build the first version, then rebuilt it on a newer release with new spending and transaction reports. Both were merged into the project's public library. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline.
+  - Technology: agent skill, Go, mcp-go, Cobra
+- **ProjectionLab MCP**: Built from scratch with Claude. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances. I'm preparing version 1.0 for public release.
   - Technology: Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod
 
 ## Agents
@@ -144,6 +144,6 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - mcp servers: 2
 - tests: 482
 - test modules: 33
-- commits: 68
-- claude commits: 38
+- commits: 71
+- claude commits: 41
 - refreshed: 2026-12-27
