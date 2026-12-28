@@ -38,7 +38,7 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - **Render**: Pure functions from data to reports
   - Technology: Python to HTML, CSS and JavaScript, headless Chromium for PDF
 - **Load**: Compares live budget and retirement plan balances with the planning app, shows the diff, then writes the changes. A standalone sync asks first; the full refresh runs unattended
-  - Technology: Python, my ProjectionLab MCP's Node CLI
+  - Technology: Python, my ProjectionLab Companion's Node CLI
 - **Orchestration**: One command line for extract, report, sync, mapping, planner questions and status
   - Technology: Python with argparse
 - **Secrets**: API keys never live in files. They are read once from the password manager, then from the system keychain
@@ -67,7 +67,7 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 
 - **YNAB CLI and MCP server**: Built with Printing Press, an open-source project that generates CLIs and MCP servers for AI agents. I used it to build the first version, then rebuilt it on a newer release with new spending and transaction reports. Both were merged into the project's public library. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline.
   - Technology: agent skill, Go, mcp-go, Cobra
-- **ProjectionLab MCP**: Built from scratch with Claude. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances. I'm preparing version 1.0 for public release.
+- **ProjectionLab Companion**: Built from scratch with Claude. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances. Now public as ProjectionLab Companion, with an npm package and a browser extension.
   - Technology: Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod
 
 ## Agents
@@ -81,8 +81,8 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 
 - Budget app (YNAB) → Extract: balances, categories and transactions
 - Budget register exports → Extract: multi-year transactions
-- Planning app (ProjectionLab) → ProjectionLab MCP: plan and account data
-- ProjectionLab MCP → Extract: plan reads
+- Planning app (ProjectionLab) → ProjectionLab Companion: plan and account data
+- ProjectionLab Companion → Extract: plan reads
 - Retirement plan statements → Extract: balances and holdings
 - Brokerage and education savings statements → Extract: holdings and fees
 - Payroll → Extract: pay, taxes and deductions
@@ -104,12 +104,12 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - Budget app (YNAB) → Load: live balances
 - Retirement plan statements → Load: balances by tax treatment
 - Load → Sync diff: balance changes
-- Load → ProjectionLab MCP: sync writes
-- ProjectionLab MCP → Planning app (ProjectionLab): updated balances
+- Load → ProjectionLab Companion: sync writes
+- ProjectionLab Companion → Planning app (ProjectionLab): updated balances
 - Local cache → Cache status: age of each cache
 - Budget app (YNAB) → YNAB CLI and MCP server: budget data
 - Claude → YNAB CLI and MCP server: budget questions
-- Claude → ProjectionLab MCP: plan questions and edits
+- Claude → ProjectionLab Companion: plan questions and edits
 - Claude Code → Tests: builds and tests every change
 
 ## Commands
@@ -146,4 +146,4 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - test modules: 33
 - commits: 71
 - claude commits: 41
-- refreshed: 2026-12-27
+- refreshed: 2026-12-28

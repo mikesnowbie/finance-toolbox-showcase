@@ -5,7 +5,7 @@ A design overview of finance-toolbox, the personal finance pipeline I built by d
 ![Finance data flow diagram](docs/diagram.png)
 
 <!-- showcase:stats:start -->
-9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 482 tests in 33 modules · 41 of 71 commits co-authored with Claude · Refreshed 2026-12-27
+9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 482 tests in 33 modules · 41 of 71 commits co-authored with Claude · Refreshed 2026-12-28
 <!-- showcase:stats:end -->
 
 ## The problem
@@ -25,7 +25,7 @@ So I built a local pipeline that answers it the same way every time.
 | Category map | Normalizes category names from the budget, plan and payroll. The single naming authority across the reports | JSON, Mapping Editor in the browser, http.server |
 | Transform | Computes net worth, trailing-12-month spending, the budget versus plan reconciliation, multi-year context, taxes and payroll checks. Works from the cache; the reconciliation can fetch live budget data if its cache doesn't match | Plain Python |
 | Render | Pure functions from data to reports | Python to HTML, CSS and JavaScript, headless Chromium for PDF |
-| Load | Compares live budget and retirement plan balances with the planning app, shows the diff, then writes the changes. A standalone sync asks first; the full refresh runs unattended | Python, my ProjectionLab MCP's Node CLI |
+| Load | Compares live budget and retirement plan balances with the planning app, shows the diff, then writes the changes. A standalone sync asks first; the full refresh runs unattended | Python, my ProjectionLab Companion's Node CLI |
 | Orchestration | One command line for extract, report, sync, mapping, planner questions and status | Python with argparse |
 | Secrets | API keys never live in files. They are read once from the password manager, then from the system keychain | Python, 1Password CLI, macOS Keychain |
 | Tests | Pin the report contracts, the parsers, the sync and the privacy gate | Python unittest, node --test for the MCP |
@@ -63,7 +63,7 @@ I took a different path for each one. The YNAB tool started from an existing ind
 
 <!-- showcase:tools:start -->
 - **[YNAB CLI and MCP server](https://github.com/mvanhorn/printing-press-library/tree/main/library/other/ynab)** (agent skill, Go, mcp-go, Cobra). Built with [Printing Press](https://printingpress.dev/), an open-source project that generates CLIs and MCP servers for AI agents. I used it to build the [first version](https://github.com/mvanhorn/printing-press-library/pull/1725), then [rebuilt it](https://github.com/mvanhorn/printing-press-library/pull/2719) on a newer release with new spending and transaction reports. Both were merged into the project's public library. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline.
-- **ProjectionLab MCP** (Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod). Built from scratch with Claude. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances. I'm preparing version 1.0 for public release.
+- **[ProjectionLab Companion](https://github.com/mikesnowbie/projectionlab-companion)** (Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod). Built from scratch with Claude. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances. Now public as ProjectionLab Companion, with an npm package and a browser extension.
 <!-- showcase:tools:end -->
 
 ## How this page stays current

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "refreshed": "2026-12-27",
+  "refreshed": "2026-12-28",
   "counts": {
     "source_types": 9,
     "reports": 3,
@@ -154,7 +154,7 @@
       "modules": 1,
       "technology": [
         "Python",
-        "my ProjectionLab MCP's Node CLI"
+        "my ProjectionLab Companion's Node CLI"
       ]
     },
     {
@@ -261,9 +261,9 @@
       ]
     },
     {
-      "label": "ProjectionLab MCP",
-      "does": "Built from scratch with Claude. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances. I'm preparing version 1.0 for public release.",
-      "link": null,
+      "label": "ProjectionLab Companion",
+      "does": "Built from scratch with Claude. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances. Now public as ProjectionLab Companion, with an npm package and a browser extension.",
+      "link": "https://github.com/mikesnowbie/projectionlab-companion",
       "technology": [
         "Node",
         "Manifest V3 browser extension",
@@ -303,11 +303,11 @@
     },
     {
       "from": "Planning app (ProjectionLab)",
-      "to": "ProjectionLab MCP",
+      "to": "ProjectionLab Companion",
       "label": "plan and account data"
     },
     {
-      "from": "ProjectionLab MCP",
+      "from": "ProjectionLab Companion",
       "to": "Extract",
       "label": "plan reads"
     },
@@ -418,11 +418,11 @@
     },
     {
       "from": "Load",
-      "to": "ProjectionLab MCP",
+      "to": "ProjectionLab Companion",
       "label": "sync writes"
     },
     {
-      "from": "ProjectionLab MCP",
+      "from": "ProjectionLab Companion",
       "to": "Planning app (ProjectionLab)",
       "label": "updated balances"
     },
@@ -443,7 +443,7 @@
     },
     {
       "from": "Claude",
-      "to": "ProjectionLab MCP",
+      "to": "ProjectionLab Companion",
       "label": "plan questions and edits"
     },
     {
