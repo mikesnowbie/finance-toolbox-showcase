@@ -5,7 +5,7 @@ A design overview of finance-toolbox, the personal finance pipeline I built by d
 ![Finance data flow diagram](docs/diagram.png)
 
 <!-- showcase:stats:start -->
-9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 482 tests in 33 modules · 41 of 71 commits co-authored with Claude · Refreshed 2026-12-28
+9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 480 tests in 33 modules · 45 of 75 commits co-authored with Claude · Refreshed 2026-12-29
 <!-- showcase:stats:end -->
 
 ## The problem

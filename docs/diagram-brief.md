@@ -142,8 +142,8 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - mapped categories: 357
 - knowledge topics: 10
 - mcp servers: 2
-- tests: 482
+- tests: 480
 - test modules: 33
-- commits: 71
-- claude commits: 41
-- refreshed: 2026-12-28
+- commits: 75
+- claude commits: 45
+- refreshed: 2026-12-29

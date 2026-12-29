@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "refreshed": "2026-12-28",
+  "refreshed": "2026-12-29",
   "counts": {
     "source_types": 9,
     "reports": 3,
@@ -8,10 +8,10 @@
     "mapped_categories": 357,
     "knowledge_topics": 10,
     "mcp_servers": 2,
-    "tests": 482,
+    "tests": 480,
     "test_modules": 33,
-    "commits": 71,
-    "claude_commits": 41
+    "commits": 75,
+    "claude_commits": 45
   },
   "commands": [
     "extract: pull one source, or all of them, into the cache",
