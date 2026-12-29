@@ -5,7 +5,7 @@ A design overview of finance-toolbox, the personal finance pipeline I built by d
 ![Finance data flow diagram](docs/diagram.png)
 
 <!-- showcase:stats:start -->
-9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 480 tests in 33 modules · 45 of 75 commits co-authored with Claude · Refreshed 2026-12-29
+9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 480 tests in 33 modules · 47 of 77 commits co-authored with Claude · Refreshed 2026-12-29
 <!-- showcase:stats:end -->
 
 ## The problem
@@ -62,8 +62,8 @@ Each round went the same way. I described what I wanted, Claude Code wrote a pla
 I took a different path for each one. The YNAB tool started from an existing industry tool, Printing Press. The ProjectionLab one I built from scratch with Claude.
 
 <!-- showcase:tools:start -->
-- **[YNAB CLI and MCP server](https://github.com/mvanhorn/printing-press-library/tree/main/library/other/ynab)** (agent skill, Go, mcp-go, Cobra). Built with [Printing Press](https://printingpress.dev/), an open-source project that generates CLIs and MCP servers for AI agents. I used it to build the [first version](https://github.com/mvanhorn/printing-press-library/pull/1725), then [rebuilt it](https://github.com/mvanhorn/printing-press-library/pull/2719) on a newer release with new spending and transaction reports. Both were merged into the project's public library. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline.
-- **[ProjectionLab Companion](https://github.com/mikesnowbie/projectionlab-companion)** (Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod). Built from scratch with Claude. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances. Now public as ProjectionLab Companion, with an npm package and a browser extension.
+- **[YNAB CLI and MCP server](https://printingpress.dev/library/other/ynab)** (agent skill, Go, mcp-go, Cobra). Built with [Printing Press](https://printingpress.dev), an open-source project that generates CLIs and MCP servers for AI agents. I used it to build the [first version](https://github.com/mvanhorn/printing-press-library/pull/1725), then [rebuilt it](https://github.com/mvanhorn/printing-press-library/pull/2719) on a newer release with new spending and transaction reports. Both were merged into the project's public library. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline.
+- **[ProjectionLab Companion](https://mikesnowbie.github.io/projectionlab-companion/)** (Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod). Built from scratch with Claude. A local MCP server and browser extension that let AI apps read a ProjectionLab plan and, when allowed, update it. My pipeline drives the same bridge without an agent, both to read the plan and to sync balances. Anyone can use it: the program is on [npm](https://www.npmjs.com/package/projectionlab-companion), the extension is in [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/companion-for-projectionl/jpnngemacbibcickehgllhghhfgnlbdg), and the source and setup steps are on [GitHub](https://github.com/mikesnowbie/projectionlab-companion).
 <!-- showcase:tools:end -->
 
 ## How this page stays current

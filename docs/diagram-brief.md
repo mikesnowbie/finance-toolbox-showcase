@@ -67,7 +67,7 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 
 - **YNAB CLI and MCP server**: Built with Printing Press, an open-source project that generates CLIs and MCP servers for AI agents. I used it to build the first version, then rebuilt it on a newer release with new spending and transaction reports. Both were merged into the project's public library. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline.
   - Technology: agent skill, Go, mcp-go, Cobra
-- **ProjectionLab Companion**: Built from scratch with Claude. Claude reads and updates my plan in conversation, and the pipeline drives the same bridge without an agent, both to read the plan and to sync balances. Now public as ProjectionLab Companion, with an npm package and a browser extension.
+- **ProjectionLab Companion**: Built from scratch with Claude. A local MCP server and browser extension that let AI apps read a ProjectionLab plan and, when allowed, update it. My pipeline drives the same bridge without an agent, both to read the plan and to sync balances. Anyone can use it: the program is on npm, the extension is in Edge Add-ons, and the source and setup steps are on GitHub.
   - Technology: Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod
 
 ## Agents
@@ -144,6 +144,6 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - mcp servers: 2
 - tests: 480
 - test modules: 33
-- commits: 75
-- claude commits: 45
+- commits: 77
+- claude commits: 47
 - refreshed: 2026-12-29
