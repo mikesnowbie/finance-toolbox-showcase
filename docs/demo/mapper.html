@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category mapper · Finance Toolbox demo</title>
+<meta name="description" content="Map an invented family's spending categories and watch the reports change.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/mapper.css">
+<link rel="stylesheet" href="css/shell.css">
+</head>
+<body data-page="mapper">
+<noscript><p style="padding:16px">This demo needs JavaScript. It runs entirely in your browser.</p></noscript>
+<div class="shell">
+  <div id="published-banner" class="banner-published" hidden></div>
+  <div id="error-banner" class="banner-error" hidden></div>
+
+  <div class="header">
+    <div class="header-row">
+      <div>
+        <div class="kicker">Finance Toolbox</div>
+        <h1>Category Mapping Editor</h1>
+      </div>
+      <div class="spacer"></div>
+      <div class="progress">
+        <div class="progress-count">
+          <span id="mapped-count" class="count-num">0</span>
+          <span class="count-label">of <span id="total-count">0</span> source categories mapped</span>
+        </div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+      <div class="actions">
+        <div class="actions-row">
+          <button id="finish-btn" class="btn btn-secondary" type="button">Map the rest for me</button>
+          <button id="save-draft-btn" class="btn btn-secondary" type="button">Save Draft</button>
+          <button id="publish-btn" class="btn btn-primary" type="button">Publish</button>
+        </div>
+        <span id="publish-reason" class="publish-reason" hidden></span>
+        
+      </div>
+    </div>
+    <div class="control-bar">
+      <input id="search-input" class="input search-input" type="search" aria-label="Search source, group or category" placeholder="Search source, group or category…">
+      <div id="source-seg" class="seg"></div>
+      <div class="divider"></div>
+      <button id="new-group-btn" class="btn btn-secondary on-white" type="button">+ New group</button>
+      <button id="new-category-btn" class="btn btn-secondary on-white" type="button">+ New category</button>
+      <div class="spacer"></div>
+      <span id="undo-hint" class="undo-hint" hidden></span>
+      <button id="undo-btn" class="btn btn-secondary on-white" type="button" disabled>Undo</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <div id="left-panel" class="left-panel">
+      <div class="panel-header">
+        <span class="panel-title">Unassigned</span>
+        <span id="unassigned-count" class="panel-count">0</span>
+        <div class="spacer"></div>
+        <span class="panel-hint drag-hint">drag either way, or use Map</span>
+      </div>
+      <div id="unmap-banner" class="unmap-banner" hidden>Drop here to un-map</div>
+      <div id="left-scroll" class="left-scroll"></div>
+    </div>
+    <div class="divider-v"></div>
+    <div class="right-panel">
+      <div class="panel-header">
+        <span class="panel-title">Normalized taxonomy</span>
+        <span id="taxonomy-summary" class="panel-summary"></span>
+        <div class="spacer"></div>
+        <span class="sorted-label">Sorted A–Z at every level</span>
+        <button id="collapse-all-btn" class="btn btn-ghost" type="button">Collapse all</button>
+      </div>
+      <div id="right-scroll" class="right-scroll"></div>
+    </div>
+  </div>
+
+  <div class="status-line">
+    <span id="status-text"></span>
+    <div class="spacer"></div>
+    <span class="status-file">saved in this browser only</span>
+  </div>
+</div>
+<div id="dialog-root"></div>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/model.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/mapper.js"></script>
+</body>
+</html>

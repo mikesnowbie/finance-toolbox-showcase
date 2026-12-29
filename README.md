@@ -2,6 +2,8 @@
 
 A design overview of finance-toolbox, the personal finance pipeline I built by directing AI coding agents. The code stays private because it handles my household's real financial data. It moves real balances, transactions, holdings, payroll and tax data between systems and turns them into reports. This repo shows how it works, the technology at each step, and how it was built, without any of my own figures.
 
+**[Try the live demo](https://mikesnowbie.github.io/finance-toolbox-showcase/demo/)**: three reports and a working category mapper, running in your browser on an invented family.
+
 ![Finance data flow diagram](docs/diagram.png)
 
 <!-- showcase:stats:start -->
@@ -33,6 +35,17 @@ So I built a local pipeline that answers it the same way every time.
 <!-- showcase:stages:end -->
 
 The outputs are a planner-ready financial snapshot (net worth, spending against the plan, plan scenarios, holdings and fees, and open questions for the planner), a reconciliation of actual spending and payroll against the plan's assumptions, and an interactive explorer of years of spending down to each transaction. Supporting views cover the mapping editor, the sync diff and cache status.
+
+## The demo
+
+The [demo](https://mikesnowbie.github.io/finance-toolbox-showcase/demo/) follows a made-up family with two jobs, a mortgage and a modest start on retirement savings:
+
+- **Category mapper.** Map the last few categories from their budget, plan and payroll, then publish.
+- **Reconciliation.** See what they spend against what their plan assumes, and what to change.
+- **Spending explorer.** Go from yearly trends down to single transactions.
+- **Financial snapshot.** Read the summary they would take to a financial planner.
+
+Publish a map and the reports change with it. Your changes stay in your browser and reset each day. The demo is separate code, modeled on the private reports and mapper. It never connects to the private pipeline, a budget app or a planning app. The code is in [docs/demo](docs/demo).
 
 ## Design choices
 
@@ -68,7 +81,7 @@ I took a different path for each one. The YNAB tool started from an existing ind
 
 ## How this page stays current
 
-This repo is generated. A private command, `finance.py showcase`, reads only the pipeline's structure: its module layout, commands, dependencies, test counts and git history. It never reads my figures. It runs every output through a privacy gate and rewrites only the marked blocks on this page. Then I redraw the diagram and review the diff before anything is pushed.
+The figures, tables and diagram content on this page are generated. A private command, `finance.py showcase`, reads only the pipeline's structure: its module layout, commands, dependencies, test counts and git history. It never reads my figures. It runs every output through a privacy gate and rewrites only the marked blocks on this page. Then I redraw the diagram and review the diff before anything is pushed. The demo goes through the privacy gate too, and the same command tells me when a real report has changed since the demo was last matched to it.
 
 ## Questions
 
@@ -76,4 +89,4 @@ Ask in [Discussions](https://github.com/mikesnowbie/finance-toolbox-showcase/dis
 
 ## License
 
-The text and diagrams in this repo are licensed under [CC BY 4.0](LICENSE).
+The text and diagrams in this repo are licensed under [CC BY 4.0](LICENSE). The demo code in `docs/demo` and `tests` is under the [MIT License](docs/demo/LICENSE).

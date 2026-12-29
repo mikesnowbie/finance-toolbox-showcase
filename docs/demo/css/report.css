@@ -1,0 +1,45 @@
+/* The reconciliation and the snapshot, styled as printable reports. */
+@page { size: Letter; margin: 0.6in; }
+* { box-sizing: border-box; }
+html { background: #e9ecee; }
+body { margin: 0; color: #1a1a1a; font: 10.5pt/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 36px 0.6in 48px; background: #fff; }
+h1 { font-size: 18pt; margin: 0 0 2px; line-height: 1.2; }
+h2 { font-size: 12.5pt; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #2c3e50; color: #2c3e50; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 18px 0 4px; color: #34495e; break-after: avoid; }
+p { margin: 7px 0; }
+a { color: #1f5d95; }
+.subtitle { color: #5f5f5f; margin: 0 0 4px; }
+.asof { font-size: 8.8pt; color: #6b6b6b; margin-bottom: 16px; }
+.small, td.note { font-size: 9pt; color: #5f5f5f; }
+.muted { color: #6f6f6f; }
+.lede { background: #f4f6f7; border-left: 4px solid #2c3e50; padding: 12px 16px; margin: 14px 0 18px; }
+.lede .cap { font-size: 9pt; color: #555; text-transform: uppercase; letter-spacing: .04em; }
+.lede .big { font-size: 20pt; font-weight: 700; display: block; margin-bottom: 2px; line-height: 1.25; }
+.lede .big small { font-size: 12pt; color: #555; }
+.key { background: #eef3f8; border-left: 3px solid #2c6ca8; padding: 9px 13px; margin: 10px 0; font-size: 9.6pt; }
+.ok { background: #f1f7f2; border-left: 3px solid #2f7d4f; padding: 9px 13px; margin: 10px 0; font-size: 9.6pt; }
+.wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 9.7pt; }
+th, td { text-align: left; padding: 4px 10px 4px 0; vertical-align: top; }
+th { border-bottom: 1.5px solid #ccc; font-weight: 600; color: #444; vertical-align: bottom; }
+td.num, th.num { text-align: right; padding: 4px 6px 4px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.total td { border-top: 1.5px solid #666; font-weight: 700; }
+tr.sub td, tr.grouprow td { border-top: 1px solid #ccc; }
+tr.sub td:not(.note), tr.grouprow td:not(.note) { font-weight: 600; }
+tr.catrow td { color: #555; font-size: 9.2pt; }
+tr.catrow td:first-child { padding-left: 16px; }
+td.note { min-width: 14em; }
+.over { color: #a4331f; } .under { color: #1d6b3f; }
+.tag { display: inline-block; font-size: 8pt; font-weight: 500; padding: 1px 6px; border-radius: 3px; background: #eceff1; color: #455a64; margin-left: 5px; white-space: nowrap; }
+.two-col { display: flex; gap: 28px; } .two-col > div { flex: 1; min-width: 0; }
+.timeline { list-style: none; margin: 6px 0; padding: 0; }
+.timeline li { padding: 4px 0 4px 14px; border-left: 2px solid #ddd; margin-left: 6px; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -5px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: #2c6fbb; }
+ol { padding-left: 20px; } ol li { margin-bottom: 6px; }
+tr.selected td { background: #f4f6f7; font-weight: 600; }
+.footer { margin-top: 28px; font-size: 8.6pt; color: #6b6b6b; border-top: 1px solid #ddd; padding-top: 8px; }
+@media (max-width: 700px) { main { padding: 22px 16px 36px; } .two-col { display: block; } }
+@media print { html { background: #fff; } main { max-width: none; padding: 0; } .wrap { overflow: visible; } }
+.num + td, .num + th:not(.num) { padding-left: 14px; }
+tr.total td.note { font-weight: 400; }

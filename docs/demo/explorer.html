@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spending explorer · Finance Toolbox demo</title>
+<meta name="description" content="Explore years of an invented family's spending, down to each transaction.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/explorer.css">
+<link rel="stylesheet" href="css/shell.css">
+</head>
+<body data-page="explorer">
+<noscript><p style="padding:16px">This demo needs JavaScript. It runs entirely in your browser.</p></noscript>
+<main>
+  <header>
+    <div><h1>YNAB Spending History</h1><p class="subtitle">Where an invented family’s money went, month by month. <span id="coverage-text"></span></p></div>
+    <div class="asof">Invented data. All values are in US dollars.</div>
+  </header>
+  <div id="unmapped-note"></div>
+  <section class="card">
+    <div class="controls">
+      <label>Start date<input id="start-date" type="date"></label>
+      <label>End date<input id="end-date" type="date"></label>
+      <label>Subdivision<select id="grain"><option value="month">Month</option><option value="year">Year</option></select></label>
+      <label>Rows<select id="level"><option value="group">Category group</option><option value="category">Category</option></select></label>
+      <label>Labels<select id="labels"><option value="normalized">Normalized trends</option><option value="raw">Raw YNAB labels</option></select></label>
+      <label>Measure<select id="measure"><option value="outflow">Outflow</option><option value="net">Net outflow</option><option value="count">Transaction count</option></select></label>
+      <label>Category group<select id="group-filter"></select></label>
+      <label>Source budget<select id="source-filter"></select></label>
+      <label>Payee search<input id="payee-search" type="search" placeholder="Optional"></label>
+      <div><span class="muted" style="font-size:12px;font-weight:600">Scope</span><label class="check"><input id="hide-inflow" type="checkbox" checked> Hide Inflow group</label><label class="check"><input id="hide-uncategorized" type="checkbox"> Hide unmapped</label><label class="check"><input id="show-memos" type="checkbox"> Show memos</label></div>
+    </div>
+    <div class="preset-row"><span class="muted">Quick range:</span><button data-preset="all">All history</button><button data-preset="ytd">Year to date</button><button data-preset="last12">Last 12 complete months</button><button data-preset="currentYear">Current year</button><button id="reset">Reset filters</button></div>
+  </section>
+  <section class="stats" id="stats"></section>
+  <section class="workspace">
+    <section class="card"><div class="detail-title"><div><h2 id="matrix-heading">Spending matrix</h2><p class="muted" id="matrix-note" style="margin:0"></p></div><button id="clear-selection" title="Clear selected month/category">Clear selection</button></div><div class="table-wrap"><table id="matrix"></table></div><div class="trend-label" id="trend-label">Select a row to see its time trend.</div><svg class="trend" id="trend" viewBox="0 0 600 120" preserveAspectRatio="none" aria-label="Selected trend"></svg></section>
+    <aside class="card detail" id="transaction-panel"></aside>
+  </section>
+  <details class="card"><summary>Data definition and mapping notes</summary><p class="footnote">Outflow is the default measure: it counts money categorized out of an account and ignores inflows. Net outflow subtracts inflows in the same selected category. One-time items and the side business stay visible here, so nothing is quietly removed.</p><p class="footnote">Normalized labels come from your published map in the <a href="mapper.html">category mapper</a> (<span id="mapping-count"></span> categories). Raw labels stay on every transaction, so a trend can be checked against the original budget. This family also started a new budget with different category names, which is what the map joins up.</p></details>
+</main>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/model.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/explorer.js"></script>
+</body>
+</html>

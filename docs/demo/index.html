@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance Toolbox demo</title>
+<meta name="description" content="Try my personal finance pipeline on an invented family.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/shell.css">
+</head>
+<body data-page="index">
+<noscript><p style="padding:16px">This demo needs JavaScript. It runs entirely in your browser.</p></noscript>
+<main>
+  <h1>Try Finance Toolbox on an invented family</h1>
+  <p>Finance Toolbox is the private pipeline I built, by directing AI coding agents, to answer one question: does our retirement plan match what we really spend? My own version runs on real household data, so I can’t show it. This is a working copy with made-up data.</p>
+  <p class="facts">Meet the Harpers: Jordan, a warehouse shift supervisor, Casey, a classroom aide, and their two kids. Together they earn $82,400 a year. They have a mortgage, a car loan, a student loan and a modest start on retirement savings. None of them are real, and neither is any business or amount you see.</p>
+  <h2>Where to start</h2>
+  <ol class="steps">
+    <li><a href="mapper.html">1. Category mapper</a><p>The family’s budget, retirement plan and payroll all use different names for the same things. Map the last few categories, then publish.</p></li>
+    <li><a href="reconciliation.html">2. Reconciliation</a><p>What the Harpers spend, matched line by line against what their plan assumes, and which assumptions to change. It updates when you publish your map.</p></li>
+    <li><a href="explorer.html">3. Spending explorer</a><p>Almost six years of spending across two budgets. Click any month to see the transactions behind it.</p></li>
+    <li><a href="snapshot.html">4. Financial snapshot</a><p>The summary the family would take to a financial planner, with their open questions at the end.</p></li>
+  </ol>
+  <h2>How this demo works</h2>
+  <p>Everything runs in your browser. Your category changes are saved only on this device, and they reset each day or when you choose Reset demo. Nothing connects to a budget app, a planning app or a bank.</p>
+  <p>The demo has its own code, modeled on the private pipeline’s reports. The real one also extracts the data, syncs balances and checks itself with tests. The <a href="https://github.com/mikesnowbie/finance-toolbox-showcase">design overview on GitHub</a> explains how that works.</p>
+</main>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/model.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>
