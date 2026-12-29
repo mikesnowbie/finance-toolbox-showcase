@@ -8,10 +8,10 @@
     "mapped_categories": 357,
     "knowledge_topics": 10,
     "mcp_servers": 2,
-    "tests": 480,
+    "tests": 485,
     "test_modules": 33,
-    "commits": 77,
-    "claude_commits": 47
+    "commits": 78,
+    "claude_commits": 48
   },
   "commands": [
     "extract: pull one source, or all of them, into the cache",
