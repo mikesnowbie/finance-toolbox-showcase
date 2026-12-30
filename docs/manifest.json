@@ -246,6 +246,17 @@
       "technology": [
         "terminal"
       ]
+    },
+    {
+      "label": "Live demo",
+      "kind": "demo",
+      "does": "The category mapper and all three reports, for an invented family. Separate code that never touches this pipeline or its data",
+      "technology": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "GitHub Pages"
+      ]
     }
   ],
   "tools": [
@@ -452,6 +463,11 @@
       "from": "Claude Code",
       "to": "Tests",
       "label": "builds and tests every change"
+    },
+    {
+      "from": "Claude Code",
+      "to": "Live demo",
+      "label": "builds the demo"
     }
   ],
   "use_cases": [

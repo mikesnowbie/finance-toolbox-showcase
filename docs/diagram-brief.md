@@ -62,6 +62,8 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
   - Technology: local web page
 - **Cache status**: Shows what is cached and how old it is
   - Technology: terminal
+- **Live demo**: The category mapper and all three reports, for an invented family. Separate code that never touches this pipeline or its data
+  - Technology: HTML, CSS, JavaScript, GitHub Pages
 
 ## Tools I built with AI agents (MCP and CLI)
 
@@ -111,6 +113,7 @@ Layout: sources on the left, the pipeline in the middle, outputs on the right. M
 - Claude → YNAB CLI and MCP server: budget questions
 - Claude → ProjectionLab Companion: plan questions and edits
 - Claude Code → Tests: builds and tests every change
+- Claude Code → Live demo: builds the demo
 
 ## Commands
 
