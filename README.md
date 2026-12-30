@@ -1,14 +1,24 @@
 # Finance Toolbox Showcase
 
-A design overview of finance-toolbox, the personal finance pipeline I built by directing AI coding agents. The code stays private because it handles my household's real financial data. It moves real balances, transactions, holdings, payroll and tax data between systems and turns them into reports. This repo shows how it works, the technology at each step, and how it was built, without any of my own figures.
+**The design and architecture of a private household finance pipeline, built by directing AI coding agents.**
 
-**[Try the live demo](https://mikesnowbie.github.io/finance-toolbox-showcase/demo/)**: three reports and a working category mapper, running in your browser on an invented family.
+Finance-toolbox moves real balances, transactions, holdings, payroll and tax data between systems and turns them into reports. I can't make the code public because it handles my household's real financial data. This repo is the overview: what the pipeline does, how the pieces fit together, the technology at each step, and how I built it.
+
+**Start with the diagram.** It shows the whole design on one page, from the data sources to the reports, with the AI agents and the tools I built with them alongside.
 
 ![Finance data flow diagram](docs/diagram.png)
 
 <!-- showcase:stats:start -->
 9 source types · 3 reports · 11 synced accounts · 357 mapped categories · 485 tests in 33 modules · 48 of 78 commits co-authored with Claude · Refreshed 2026-12-29
 <!-- showcase:stats:end -->
+
+Where to go from here:
+
+- **[How it works](#how-it-works)**: each step of the pipeline and what it's built with.
+- **[Design choices](#design-choices)**: the rules that keep the numbers trustworthy.
+- **[How I built it](#how-i-built-it)**: how I directed AI agents to build it, one round at a time.
+- **[Tools I built with AI agents](#tools-i-built-with-ai-agents)**: two tools from this work that you can use yourself.
+- **[Sample outputs](#sample-outputs)**: a live demo with invented data, if you want to see the kind of reports the pipeline produces.
 
 ## The problem
 
@@ -35,17 +45,6 @@ So I built a local pipeline that answers it the same way every time.
 <!-- showcase:stages:end -->
 
 The outputs are a planner-ready financial snapshot (net worth, spending against the plan, plan scenarios, holdings and fees, and open questions for the planner), a reconciliation of actual spending and payroll against the plan's assumptions, and an interactive explorer of years of spending down to each transaction. Supporting views cover the mapping editor, the sync diff and cache status.
-
-## The demo
-
-The [demo](https://mikesnowbie.github.io/finance-toolbox-showcase/demo/) follows a made-up family with two jobs, a mortgage and a modest start on retirement savings:
-
-- **Category mapper.** Map the last few categories from their budget, plan and payroll, then publish.
-- **Reconciliation.** See what they spend against what their plan assumes, and what to change.
-- **Spending explorer.** Go from yearly trends down to single transactions.
-- **Financial snapshot.** Read the summary they would take to a financial planner.
-
-Publish a map and the reports change with it. Your changes stay in your browser and reset each day. The demo is separate code, modeled on the private reports and mapper. It never connects to the private pipeline, a budget app or a planning app. The code is in [docs/demo](docs/demo).
 
 ## Design choices
 
@@ -78,6 +77,17 @@ I took a different path for each one. The YNAB tool started from an existing ind
 - **[YNAB CLI and MCP server](https://printingpress.dev/library/other/ynab)** (agent skill, Go, mcp-go, Cobra). Built with [Printing Press](https://printingpress.dev), an open-source project that generates CLIs and MCP servers for AI agents. I used it to build the [first version](https://github.com/mvanhorn/printing-press-library/pull/1725), then [rebuilt it](https://github.com/mvanhorn/printing-press-library/pull/2719) on a newer release with new spending and transaction reports. Both were merged into the project's public library. Handles budget queries and reconciliation in Claude sessions, alongside the pipeline.
 - **[ProjectionLab Companion](https://mikesnowbie.github.io/projectionlab-companion/)** (Node, Manifest V3 browser extension, TypeScript, MCP SDK, WebSocket bridge, Zod). Built from scratch with Claude. A local MCP server and browser extension that let AI apps read a ProjectionLab plan and, when allowed, update it. My pipeline drives the same bridge without an agent, both to read the plan and to sync balances. Anyone can use it: the program is on [npm](https://www.npmjs.com/package/projectionlab-companion), the extension is in [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/companion-for-projectionl/jpnngemacbibcickehgllhghhfgnlbdg), and the source and setup steps are on [GitHub](https://github.com/mikesnowbie/projectionlab-companion).
 <!-- showcase:tools:end -->
+
+## Sample outputs
+
+The [live demo](https://mikesnowbie.github.io/finance-toolbox-showcase/demo/) shows what the outputs look like, using a made-up family. It isn't the product. It's separate code, modeled on the private reports and mapper, and it never connects to the pipeline, a budget app or a planning app. The extracts, the balance sync and the pipeline's own tests aren't in it.
+
+- **Category mapper.** Map the last few categories from the family's budget, plan and payroll, then publish. The reports change with your map.
+- **Reconciliation.** See what they spend against what their plan assumes, and what to change.
+- **Spending explorer.** Go from yearly trends down to single transactions.
+- **Financial snapshot.** Read the summary they would take to a financial planner.
+
+Your changes stay in your browser and reset each day. The demo's code is in [docs/demo](docs/demo).
 
 ## How this page stays current
 
